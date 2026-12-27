@@ -1,0 +1,80 @@
+{
+  "name": "nuxt-sparkray",
+  "version": "0.1.0",
+  "description": "Server-side Nuxt module for SparkRay wrapping @sparkray/sdk with Nitro useSparkRay() composable and direct USD pay-as-you-go multimodal AI models",
+  "type": "module",
+  "license": "MIT",
+  "author": "SparkRay <engineering@sparkray.ai>",
+  "homepage": "https://sparkray.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sparkray-ai/nuxt-sparkray.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sparkray-ai/nuxt-sparkray/issues"
+  },
+  "keywords": [
+    "nuxt",
+    "nuxt-module",
+    "nitro",
+    "sparkray",
+    "ai",
+    "multimodal",
+    "sdk"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "main": "./dist/module.mjs",
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
+    },
+    "./runtime/server/utils/useSparkRay": {
+      "types": "./dist/runtime/server/utils/useSparkRay.d.ts",
+      "import": "./dist/runtime/server/utils/useSparkRay.js"
+    },
+    "./runtime/server/utils/client": {
+      "types": "./dist/runtime/server/utils/client.d.ts",
+      "import": "./dist/runtime/server/utils/client.js"
+    }
+  },
+  "scripts": {
+    "prepack": "nuxt-module-build build",
+    "build": "nuxt-module-build build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^3.13.0 || ^4.0.0",
+    "@sparkray/sdk": "^0.2.1",
+    "defu": "^6.1.4"
+  },
+  "peerDependencies": {
+    "nuxt": "^3.13.0 || ^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "nuxt": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@nuxt/module-builder": "^1.0.4",
+    "@nuxt/schema": "^4.0.0",
+    "@types/node": "^22.13.0",
+    "h3": "^1.15.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}
